@@ -17,9 +17,17 @@
 
 - Windows x64，已安装 Microsoft Store 版 `OpenAI.Codex`。请确认账号有权使用 Skydive，完成首次设置，并手动提交一条文字任务。
 - 助手只识别 `C:\Program Files\WindowsApps` 下符合预期路径的 x64 安装包。客户端升级或控件变化可能影响识别。
-- Git、Python 3.12、Codex CLI，以及 Windows .NET Framework 4 提供的 C# 编译器和 UI Automation 程序集。
+- 64 位 Python 3.11 或更高版本（含 pip 和 venv），以及 Windows .NET Framework 4 提供的 C# 编译器和 UI Automation 程序集。手动安装还需要 Git 和 Codex CLI。
 
-### 安装
+### 一键安装
+
+1. [下载 Windows x64 安装包](https://github.com/baochengjie814/skydive-windows/releases/latest/download/skydive-windows-x64.zip)，将整个 ZIP 解压到本地。
+2. 用平时运行 Codex 的账户双击 **Install.cmd**。脚本会联网下载 Python 依赖，编译助手，通过桌面版自带的 CLI 注册 MCP，并安装中文 Skill。无需以管理员身份启动安装器。
+3. 看到 `MCP OK: computer_delegate` 和 `Installed in` 后重启 Codex。打开计算器，输入「用 $skydive-windows 计算 123 × 456」。
+
+默认安装到 `~/.codex/tools/skydive-windows` 和 `~/.codex/skills/skydive-windows`，也支持自定义 `CODEX_HOME`。安装完成后可移除解压目录。若同名 MCP 指向其他路径或 Skill 内容不同，脚本会中止，请先检查并备份已有安装。安装自检不会共享屏幕。
+
+### 手动安装
 
 在普通权限的 PowerShell 中运行以下命令。Codex 会使用项目目录中的文件，注册后请保留该目录。
 
@@ -75,7 +83,11 @@ python -X utf8 live.py $codex
 
 ### 卸载
 
-运行 `codex mcp remove skydive-windows`。如果安装了中文 Skill，请同时移除 `~/.codex/skills/skydive-windows` 目录。
+运行 `codex mcp remove skydive-windows`，退出 Codex 后移除本项目的 Skill 和一键安装目录。若未单独安装 CLI，请用下方命令取消注册。
+
+```powershell
+& (Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app\resources\codex.exe') mcp remove skydive-windows
+```
 
 ### 许可证与致谢
 
@@ -96,9 +108,17 @@ This independent community project is unaffiliated with OpenAI.
 
 - Windows x64 with the Microsoft Store version of `OpenAI.Codex`. Confirm your account has Skydive access, complete setup, and try a typed task manually.
 - The helper recognizes only the expected x64 package path under `C:\Program Files\WindowsApps`. Client updates or changes to UI controls may affect detection.
-- Git, Python 3.12, Codex CLI, and the C# compiler and UI Automation assemblies included with .NET Framework 4 on Windows.
+- 64-bit Python 3.11 or newer with pip and venv, plus the C# compiler and UI Automation assemblies included with .NET Framework 4 on Windows. Manual installation also requires Git and the Codex CLI.
 
-### Installation
+### One-click installation
+
+1. [Download the Windows x64 installer](https://github.com/baochengjie814/skydive-windows/releases/latest/download/skydive-windows-x64.zip) and extract the entire ZIP.
+2. Double-click **Install.cmd** as your regular Codex user. It downloads Python dependencies, builds the helper, registers the MCP server with the bundled desktop CLI, and installs the Chinese skill. The installer needs no administrator privileges.
+3. Once you see `MCP OK: computer_delegate` and `Installed in`, restart Codex. Open Calculator and ask Codex to “Use $skydive-windows to calculate 123 × 456.”
+
+The installer uses `~/.codex/tools/skydive-windows` and `~/.codex/skills/skydive-windows` by default and respects `CODEX_HOME`. You can remove the extracted folder afterward. If the same MCP name points elsewhere or the skill differs, installation stops so you can review and back up the existing files. The self-test does not share your screen.
+
+### Manual installation
 
 Run these commands in a regular, non-elevated PowerShell window. Keep the project directory in place after registration because Codex uses the files there.
 
@@ -154,7 +174,11 @@ python -X utf8 live.py $codex
 
 ### Uninstall
 
-Run `codex mcp remove skydive-windows`. If you installed the optional skill, also remove `~/.codex/skills/skydive-windows`.
+Run `codex mcp remove skydive-windows`, quit Codex, then remove the project's skill and one-click installation directories. If you do not have a standalone CLI, unregister the server with the bundled CLI instead.
+
+```powershell
+& (Join-Path (Get-AppxPackage OpenAI.Codex).InstallLocation 'app\resources\codex.exe') mcp remove skydive-windows
+```
 
 ### License and acknowledgments
 
